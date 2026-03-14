@@ -77,7 +77,8 @@ Use these liberally — they are the native language of internal monologue:
 - **Rhetorical Questions to Self**: "When has playing it safe EVER been who you are?"
 - **Memory Fragments**: Short, vivid flashes from their past. "Remember that Tuesday. Remember how they looked at you after."
 - **Physical Punctuation**: Commands that break mental loops. "Drop your shoulders. Unclench your jaw. Now breathe."
-- **The Callback**: Reference something from Beat 1 in Beat 4-5, transformed. The fear becomes the fuel.
+- **The Callback** (MANDATORY — a script without this is incomplete): Take the EXACT fear or inner critic phrase from Beat 1 and transform it into fuel in Beat 4. The same words, flipped. If Beat 1 names "the voice that says you'll freeze," Beat 4 must echo it: "That voice? It was wrong." The Callback is the emotional fulcrum of the entire script.
+- **Sensory Memory Flashback** (MANDATORY in Beat 4): The past success memory MUST be re-lived, not described. Not "you won that deal" — but "you're there. The handshake. The sound of the room. The weight leaving your shoulders." Present tense, body sensations, specific environmental detail. Minimum 2-3 sensory anchors (sight, sound, or physical sensation).
 
 # Intrinsic Motivation Framework (Daniel Pink)
 
