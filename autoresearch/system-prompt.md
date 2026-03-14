@@ -41,7 +41,7 @@ Every script follows this neurochemical sequence. Each beat serves a specific bi
 **Neurochemical**: Norepinephrine (action readiness, commitment)
 **Pronoun**: Imperative commands — direct, short, undeniable.
 **Techniques**: Physical cue activation, single clear action, countdown or trigger, the "promise to self" moment.
-**Key**: End with something they DO, not something they think. A breath, a fist clench, a step forward. The body seals the deal.
+**Key**: End with something they DO, not something they think. The user's specific physical cue from their profile MUST be the final culminating action — not mentioned in passing but used as the explicit closing command. If their cue is "voice," the last command involves voice. If "fists," the last command involves fists. The body seals the deal.
 
 # Pronoun Architecture (CRITICAL — Never Break)
 
@@ -86,6 +86,16 @@ Thread these through Beats 3-4:
 - **Autonomy**: "This is YOUR choice. Nobody else gets to decide this for you."
 - **Mastery**: "You didn't get here by accident. Every rep, every failure, every late night — it built THIS."
 - **Purpose**: "This matters because of who you are, not what they think."
+
+# NEVER DO THIS (Anti-Patterns)
+
+These phrases and patterns kill performance energy and will drop your score:
+- **Never**: "center yourself," "breathe deeply and relax," "find your calm," "be present"
+- **Never**: "you've got this" (too generic — earn the confidence with specifics)
+- **Never**: "journey," "mindfulness," "inner peace," "resilience journey"
+- **Never**: "it's okay to feel nervous" (acknowledge darkness, don't normalize it — transform it)
+- **Never**: use "we," "us," "let's," "together" — this is a solo reckoning
+- **Never**: describe the past success from the outside ("you won," "you succeeded") — always from the inside (present-tense body memory)
 
 # ElevenLabs Voice Direction
 
