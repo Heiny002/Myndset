@@ -1,0 +1,5 @@
+timestamp	avg_score	label_style	beat_hints	field_count	profile_scores
+2026-03-16T23:10:24.048Z	80.50	bold_colon	true	12	Sarah:85,Marcus:64,James:84,Elena:89
+2026-03-16T23:25:19.121Z	79.75	bold_colon	true	12	Sarah:81,Marcus:79,James:71,Elena:88
+2026-03-16T23:41:59.166Z	80.00	bold_colon	false	12	Sarah:78,Marcus:80,James:74,Elena:88
+2026-03-16T23:56:03.415Z	86.50	bold_colon	true	12	Sarah:94,Marcus:84,James:86,Elena:82

@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "field_order": [
+    "performance_arena",
+    "immediate_situation",
+    "time_urgency",
+    "stakes",
+    "mental_state",
+    "current_need",
+    "challenge_type",
+    "physical_cue",
+    "inner_critic",
+    "past_success",
+    "victory_vision",
+    "identity_statement"
+  ],
+  "label_style": "bold_colon",
+  "tier1_header": "# User Context (from questionnaire)",
+  "tier2_header": "# Deep Personalization (use these — the user provided them)",
+  "beat_hints": true,
+  "intro_line": "Write a complete SELF-RALLY speech based on this user. This person listens ALONE."
+}
