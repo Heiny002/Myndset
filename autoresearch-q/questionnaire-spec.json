@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "fields": [
+    { "id": "performance_arena", "label": "Performance Arena", "required": true },
+    { "id": "immediate_situation", "label": "Immediate Situation", "required": true },
+    { "id": "inner_critic", "label": "Inner Critic Voice", "required": false },
+    { "id": "past_success", "label": "Peak Performance Memory", "required": false },
+    { "id": "identity_statement", "label": "Identity Statement", "required": false },
+    { "id": "stakes", "label": "What's at Stake", "required": false },
+    { "id": "challenge_type", "label": "Challenge Type", "required": false }
+  ]
+}
