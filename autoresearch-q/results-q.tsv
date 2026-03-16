@@ -2,3 +2,9 @@ timestamp	composite	judge_score	question_count	penalty	field_ids	profile_scores
 2026-03-16T03:34:20.672Z	62.00	82.00	10	20.0	performance_arena,immediate_situation,inner_critic,past_success,identity_statement,mental_state,stakes,challenge_type,current_need,accountability	Sarah:80,Marcus:75,James:88,Elena:85
 2026-03-16T03:40:09.095Z	65.50	78.00	7	12.5	performance_arena,immediate_situation,inner_critic,past_success,identity_statement,stakes,challenge_type	Sarah:74,Marcus:80,James:75,Elena:83
 2026-03-16T03:42:00.632Z	77.00	84.50	5	7.5	performance_arena,immediate_situation,inner_critic,past_success,identity_statement	Sarah:86,Marcus:85,James:88,Elena:79
+2026-03-16T03:43:54.079Z	72.75	82.75	6	10.0	performance_arena,immediate_situation,inner_critic,past_success,identity_statement,victory_vision	Sarah:79,Marcus:79,James:88,Elena:85
+2026-03-16T03:45:40.080Z	67.00	77.00	6	10.0	performance_arena,immediate_situation,inner_critic,past_success,identity_statement,motivation_source	Sarah:75,Marcus:85,James:73,Elena:75
+2026-03-16T03:47:23.775Z	63.75	73.75	6	10.0	performance_arena,immediate_situation,inner_critic,past_success,identity_statement,stakes	Sarah:73,Marcus:73,James:75,Elena:74
+2026-03-16T03:49:19.934Z	75.50	80.50	4	5.0	performance_arena,immediate_situation,inner_critic,past_success	Sarah:77,Marcus:75,James:85,Elena:85
+2026-03-16T03:51:09.831Z	72.25	82.25	6	10.0	performance_arena,immediate_situation,inner_critic,past_success,identity_statement,challenge_type	Sarah:85,Marcus:85,James:84,Elena:75
+2026-03-16T03:52:50.127Z	71.25	81.25	6	10.0	performance_arena,immediate_situation,inner_critic,past_success,identity_statement,current_need	Sarah:85,Marcus:75,James:84,Elena:81
