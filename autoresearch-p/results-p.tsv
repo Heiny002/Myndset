@@ -5,3 +5,6 @@ timestamp	avg_score	routing	profile_scores
 2026-03-16T14:39:56.327Z	79.75	athlete:sarge,entrepreneur:default,sales:professional,executive:default	Sarah:74,Marcus:77,James:85,Elena:83
 2026-03-16T14:42:26.171Z	81.00	athlete:sarge,entrepreneur:default,sales:energizing,executive:default	Sarah:85,Marcus:75,James:83,Elena:81
 2026-03-16T14:46:26.974Z	86.75	athlete:sarge,entrepreneur:professional,sales:default,executive:default	Sarah:90,Marcus:84,James:88,Elena:85
+2026-03-16T14:49:26.885Z	84.00	athlete:sarge,entrepreneur:calm,sales:default,executive:default	Sarah:85,Marcus:81,James:85,Elena:85
+2026-03-16T14:53:55.319Z	76.75	athlete:sarge,entrepreneur:professional,sales:default,executive:professional	Sarah:79,Marcus:73,James:80,Elena:75
+2026-03-16T14:56:12.325Z	85.25	athlete:sarge,entrepreneur:default,sales:default,executive:default	Sarah:85,Marcus:83,James:88,Elena:85
