@@ -1,0 +1,9 @@
+{
+  "version": "1.0",
+  "routing": {
+    "athlete": "sarge",
+    "entrepreneur": "professional",
+    "sales": "default",
+    "executive": "default"
+  }
+}
