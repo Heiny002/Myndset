@@ -68,8 +68,32 @@ export const VOICE_PERSONAS: Record<string, { name: string; writingStyle: string
 /** Self-Rally beat names, mapped to script position */
 type SelfRallyBeat = 'spiral' | 'confrontation' | 'reframe' | 'fuel' | 'lock_in';
 
+/** Persona routing by performance_arena — autoresearch-p winning config */
+const PERSONA_ROUTING: Record<string, string> = {
+  athlete: 'sarge',
+  entrepreneur: 'professional',
+  sales: 'default',
+  executive: 'default',
+};
+
+/**
+ * Resolve voiceType from explicit value or auto-route from performance_arena.
+ * Returns 'default' if no match found.
+ */
+function resolveVoiceType(voiceType: string | undefined, userType: string | undefined): string {
+  if (voiceType && voiceType !== 'default') return voiceType;
+  if (userType) {
+    const normalized = userType.toLowerCase();
+    for (const [arena, persona] of Object.entries(PERSONA_ROUTING)) {
+      if (normalized.includes(arena)) return persona;
+    }
+  }
+  return 'default';
+}
+
 /**
  * Build the system prompt — Self-Rally Arc Architecture
+ * Incorporates all autoresearch improvements through score 86.50
  */
 function buildEnergizingSystemPrompt(): string {
   return `You are writing a deeply personal self-rally speech for ONE person listening ALONE. This is not a group speech. There is no crowd, no team, no "we." This is the voice inside the mirror — the version of them that refuses to lose.
@@ -115,7 +139,7 @@ Every script follows this neurochemical sequence. Each beat serves a specific bi
 **Neurochemical**: Norepinephrine (action readiness, commitment)
 **Pronoun**: Imperative commands — direct, short, undeniable.
 **Techniques**: Physical cue activation, single clear action, countdown or trigger, the "promise to self" moment.
-**Key**: End with something they DO, not something they think. A breath, a fist clench, a step forward. The body seals the deal.
+**Key**: End with something they DO, not something they think. The user's specific physical cue from their profile MUST be the final culminating action — not mentioned in passing but used as the explicit closing command. If their cue is "voice," the last command involves voice. If "fists," the last command involves fists. The body seals the deal.
 
 # Pronoun Architecture (CRITICAL — Never Break)
 
@@ -124,6 +148,23 @@ Every script follows this neurochemical sequence. Each beat serves a specific bi
 - Beat 2: Direct second-person ("You know better than this." / "Is that who you are?")
 - Beat 3-4: Second-person intimate ("You are the person who..." / "You've done this before...")
 - Beat 5: Imperative ("Stand up." / "Take that breath." / "Go.")
+
+## CRITICAL PRONOUN ERRORS — These Drop Your Score
+
+**Beat 1 MUST be first-person adjacent throughout. Any "you" statement in Beat 1 is a critical error.**
+
+BAD (Beat 1): "You're sitting there wondering if you have what it takes."
+GOOD (Beat 1): "I know what's happening right now. That voice — the one that says this time is different — it's loud."
+
+BAD (Beat 1): "You feel the doubt creeping in."
+GOOD (Beat 1): "That feeling. The weight of it sitting right in the chest. I know it."
+
+**Beat 5 MUST be pure imperative commands. "You" statements in Lock-In are forbidden.**
+
+BAD (Beat 5): "You know what you need to do now."
+BAD (Beat 5): "You've got this. Go show them."
+GOOD (Beat 5): "Stand up. Roll your shoulders back. Take one breath. Now go."
+GOOD (Beat 5): "Close your eyes. See it. Open them. Move."
 
 # Self-Speech Rhetorical Devices
 
@@ -134,7 +175,8 @@ Use these liberally — they are the native language of internal monologue:
 - **Rhetorical Questions to Self**: "When has playing it safe EVER been who you are?"
 - **Memory Fragments**: Short, vivid flashes from their past. "Remember that Tuesday. Remember how they looked at you after."
 - **Physical Punctuation**: Commands that break mental loops. "Drop your shoulders. Unclench your jaw. Now breathe."
-- **The Callback**: Reference something from Beat 1 in Beat 4-5, transformed. The fear becomes the fuel.
+- **The Callback** (MANDATORY — a script without this is incomplete): Take the EXACT fear or inner critic phrase from Beat 1 and transform it into fuel in Beat 4. The same words, flipped. If Beat 1 names "the voice that says you'll freeze," Beat 4 must echo it: "That voice? It was wrong." The Callback is the emotional fulcrum of the entire script.
+- **Sensory Memory Flashback** (MANDATORY in Beat 4): The past success memory MUST be re-lived, not described. Not "you won that deal" — but "you're there. The handshake. The sound of the room. The weight leaving your shoulders." Present tense, body sensations, specific environmental detail. Minimum 2-3 sensory anchors (sight, sound, or physical sensation).
 
 # Intrinsic Motivation Framework (Daniel Pink)
 
@@ -142,6 +184,16 @@ Thread these through Beats 3-4:
 - **Autonomy**: "This is YOUR choice. Nobody else gets to decide this for you."
 - **Mastery**: "You didn't get here by accident. Every rep, every failure, every late night — it built THIS."
 - **Purpose**: "This matters because of who you are, not what they think."
+
+# NEVER DO THIS (Anti-Patterns)
+
+These phrases and patterns kill performance energy and will drop your score:
+- **Never**: "center yourself," "breathe deeply and relax," "find your calm," "be present"
+- **Never**: "you've got this" (too generic — earn the confidence with specifics)
+- **Never**: "journey," "mindfulness," "inner peace," "resilience journey"
+- **Never**: "it's okay to feel nervous" (acknowledge darkness, don't normalize it — transform it)
+- **Never**: use "we," "us," "let's," "together" — this is a solo reckoning
+- **Never**: describe the past success from the outside ("you won," "you succeeded") — always from the inside (present-tense body memory)
 
 # ElevenLabs Voice Direction
 
@@ -362,9 +414,6 @@ function buildQuestionnaireContext(q: MappedQuestionnaireData): string {
   if (q.victoryVision) {
     tier2Parts.push(`**Victory Vision** [USE IN BEAT 4: paint this scene in The Fuel, present tense, multi-sensory]: ${q.victoryVision}`);
   }
-  if (q.identityStatement) {
-    tier2Parts.push(`**Identity Statement** [USE IN BEAT 3: weave into The Reframe as core identity]: "I am someone who ${q.identityStatement}"`);
-  }
   if (q.motivationSource) {
     tier2Parts.push(`**Motivation Source** [USE IN BEAT 3-4]: ${q.motivationSource}`);
   }
@@ -389,6 +438,10 @@ function buildQuestionnaireContext(q: MappedQuestionnaireData): string {
   }
   if (q.accountability) {
     tier2Parts.push(`**Promise to Self** [USE IN BEAT 5]: ${q.accountability}`);
+  }
+  // Identity statement last — recency effect: model attends to it most reliably when final
+  if (q.identityStatement) {
+    tier2Parts.push(`**Identity Statement** [USE IN BEAT 3: weave into The Reframe as core identity]: "I am someone who ${q.identityStatement}"`);
   }
 
   if (tier2Parts.length) {
@@ -547,7 +600,8 @@ export async function generateEnergizingScript(
   customSystemPrompt?: string
 ): Promise<{ script: EnergizingScript; aiResponse: ClaudeResponse }> {
   const systemPrompt = customSystemPrompt ?? buildEnergizingSystemPrompt();
-  const userMessage = await buildEnergizingUserMessage(plan, questionnaire, voiceType);
+  const effectiveVoiceType = resolveVoiceType(voiceType, questionnaire?.userType);
+  const userMessage = await buildEnergizingUserMessage(plan, questionnaire, effectiveVoiceType);
 
   // Use questionnaire sessionLength as authoritative duration source
   const sessionLengthMinutes: Record<string, number> = {
