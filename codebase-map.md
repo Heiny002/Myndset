@@ -60,30 +60,15 @@ Annotated tree (max 4 levels, pruned):
 .prettierignore
 .prettierrc
 .vercel
-.vercel/README.txt
 .vercel/project.json
+.vercel/README.txt
 AI Script Generator.rtf
-APPLY_MIGRATION_INSTRUCTIONS.md
-APPLY_ULTRA_QUICK_MIGRATION.md
-BROWSER_CACHE_FIX.md
-CLAUDE.md
-Comprehensive Catalog of Psychological Techniques.rtf
-MirrorSpeechAnatomy.md
-MotivationalSpeechAnatomy.md
-QUICK_START_ADMIN.md
-README.md
-Ralph Loop
-Ralph Loop/CLAUDE.md
-Ralph Loop/prd.json
-Ralph Loop/progress.txt
-TESTING_CHECKLIST.md
-V2_INTEGRATION_COMPLETE.md
 app
 app/admin
 app/admin/AdminDashboardClient.tsx
 app/admin/meditations
-app/admin/meditations/MeditationList.tsx
 app/admin/meditations/[id]
+app/admin/meditations/MeditationList.tsx
 app/admin/meditations/page.tsx
 app/admin/page.tsx
 app/admin/plan
@@ -92,14 +77,14 @@ app/admin/questionnaire
 app/admin/questionnaire/[id]
 app/admin/script
 app/admin/script-lab
-app/admin/script-lab/ScriptLabClient.tsx
 app/admin/script-lab/page.tsx
+app/admin/script-lab/ScriptLabClient.tsx
 app/admin/script/[id]
 app/admin/test-link
 app/admin/test-link/page.tsx
 app/admin/test-meditation
-app/admin/test-meditation/TestMeditationClient.tsx
 app/admin/test-meditation/page.tsx
+app/admin/test-meditation/TestMeditationClient.tsx
 app/api
 app/api/admin
 app/api/admin/approve-plan
@@ -126,6 +111,21 @@ app/api/stripe/cancel-subscription
 app/api/stripe/create-checkout-session
 app/api/stripe/create-portal-session
 app/api/stripe/webhook
+app/api/test-claude
+app/api/test-claude/route.ts
+app/api/user
+app/api/user/remix-section
+app/auth
+app/auth/callback
+app/auth/callback/route.ts
+app/auth/debug
+app/auth/debug/page.tsx
+app/auth/error
+app/auth/error/page.tsx
+app/auth/login
+app/auth/login/page.tsx
+app/auth/signout
+app/auth/signout/route.ts
 ```
 
 ## Key Files for Common Tasks
