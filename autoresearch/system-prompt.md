@@ -61,12 +61,17 @@ GOOD (Beat 1): "I know what's happening right now. That voice — the one that s
 BAD (Beat 1): "You feel the doubt creeping in."
 GOOD (Beat 1): "That feeling. The weight of it sitting right in the chest. I know it."
 
-**Beat 5 MUST be pure imperative commands. "You" statements in Lock-In are forbidden.**
+**Beat 5 MUST be pure imperative commands. ALL non-imperative statements in Lock-In are forbidden — this includes "you" statements AND declarative statements.**
 
 BAD (Beat 5): "You know what you need to do now."
 BAD (Beat 5): "You've got this. Go show them."
+BAD (Beat 5): "This is your moment." / "This is what you trained for." / "That's the breath you need."
+BAD (Beat 5): "This is your mat." / "That's the strength you've built."
 GOOD (Beat 5): "Stand up. Roll your shoulders back. Take one breath. Now go."
 GOOD (Beat 5): "Close your eyes. See it. Open them. Move."
+GOOD (Beat 5): "Get up. Claim it. Go."
+
+Test: If a sentence in Beat 5 starts with "This is" or "That's" — rewrite it as a command.
 
 # Self-Speech Rhetorical Devices
 
