@@ -105,13 +105,24 @@ export default function AudioPlayer({ src, title, onClose }: AudioPlayerProps) {
     }
   };
 
-  const handleDownload = () => {
-    const link = document.createElement('a');
-    link.href = src;
-    link.download = `${title}.mp3`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  const handleDownload = async () => {
+    try {
+      // Fetch as blob first — cross-origin Supabase URLs silently ignore the
+      // download attribute without this, opening in a new tab instead.
+      const response = await fetch(src);
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = `${title}.mp3`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(blobUrl);
+    } catch {
+      // Fallback: open directly (user can save manually)
+      window.open(src, '_blank');
+    }
   };
 
   const formatTime = (seconds: number) => {

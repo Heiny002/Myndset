@@ -83,6 +83,19 @@ Generate ONLY the title, nothing else. Do not include quotes. Make it profession
       );
     }
 
+    // Notify admin via Telegram (fire-and-forget — never blocks the response)
+    const botToken = process.env.TELEGRAM_TOKEN;
+    const chatId = process.env.TELEGRAM_CHAT_ID;
+    if (botToken && chatId) {
+      const adminUrl = `${process.env.NEXT_PUBLIC_APP_URL}/admin/questionnaire/${questionnaire_id}`;
+      const message = `🧘 New questionnaire submitted!\n\n${title}\n\n→ ${adminUrl}`;
+      fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chatId, text: message }),
+      }).catch((err) => console.error('[generate-title] Telegram notify failed:', err));
+    }
+
     return NextResponse.json({ title, questionnaire_id });
   } catch (error) {
     console.error('Error generating questionnaire title:', error);

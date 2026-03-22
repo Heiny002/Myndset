@@ -824,6 +824,27 @@ export default function ScriptLabClient({ userId }: { userId: string }) {
     setTimeout(() => chatInputRef.current?.focus(), 50);
   };
 
+  // ─── Download audio ───────────────────────────────────────────────────────
+
+  const handleDownloadAudio = async () => {
+    if (!audioUrl) return;
+    try {
+      // Fetch as blob so the download works across origins (Supabase storage URLs)
+      const response = await fetch(audioUrl);
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = `myndset-${currentScript?.meditationId?.slice(0, 8) ?? 'script'}.mp3`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(blobUrl);
+    } catch (err) {
+      console.error('[download-audio] Failed:', err);
+    }
+  };
+
   // ─── Generate audio ───────────────────────────────────────────────────────
 
   const handleGenerateAudio = async () => {
@@ -1184,7 +1205,15 @@ export default function ScriptLabClient({ userId }: { userId: string }) {
                 </button>
               ) : (
                 <div className="space-y-2">
-                  <p className="text-xs font-medium text-neutral-400">Audio ready</p>
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-medium text-neutral-400">Audio ready</p>
+                    <button
+                      onClick={handleDownloadAudio}
+                      className="rounded border border-emerald-700/40 bg-emerald-950/20 px-2.5 py-1 text-xs font-medium text-emerald-300 hover:bg-emerald-950/50 transition-colors"
+                    >
+                      ↓ Download
+                    </button>
+                  </div>
                   <audio controls src={audioUrl} className="w-full h-8" />
                 </div>
               )}
