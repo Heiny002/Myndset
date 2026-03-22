@@ -27,8 +27,11 @@ export async function updateSession(request: NextRequest) {
     }
   );
 
-  // Refreshing the auth token
-  await supabase.auth.getUser();
+  // Refreshing the auth token — guarded with timeout to prevent Vercel edge timeout
+  await Promise.race([
+    supabase.auth.getUser(),
+    new Promise((resolve) => setTimeout(resolve, 3000)),
+  ]);
 
   return supabaseResponse;
 }
