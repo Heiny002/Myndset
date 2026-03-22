@@ -159,12 +159,35 @@ GOOD (Beat 1): "I know what's happening right now. That voice — the one that s
 BAD (Beat 1): "You feel the doubt creeping in."
 GOOD (Beat 1): "That feeling. The weight of it sitting right in the chest. I know it."
 
-**Beat 5 MUST be pure imperative commands. "You" statements in Lock-In are forbidden.**
+**Beat 5 MUST be pure imperative commands. ALL non-imperative statements in Lock-In are forbidden — this includes "you" statements AND declarative statements.**
 
 BAD (Beat 5): "You know what you need to do now."
 BAD (Beat 5): "You've got this. Go show them."
+BAD (Beat 5): "This is your moment." / "This is what you trained for." / "That's the breath you need."
+BAD (Beat 5): "This is your mat." / "That's the strength you've built."
 GOOD (Beat 5): "Stand up. Roll your shoulders back. Take one breath. Now go."
 GOOD (Beat 5): "Close your eyes. See it. Open them. Move."
+GOOD (Beat 5): "Get up. Claim it. Go."
+
+STRUCTURAL CHECK FOR BEAT 5: Scan every sentence. Does it start with a VERB (action word)?
+- "Stand." ✓ — starts with verb
+- "Breathe." ✓ — starts with verb
+- "Go." ✓ — starts with verb
+- "Claim it." ✓ — starts with verb
+- "You've got this." ✗ — starts with pronoun, REWRITE → "Go get it."
+- "This is your moment." ✗ — starts with demonstrative, REWRITE → "Take it."
+- "That's the breath." ✗ — starts with demonstrative, REWRITE → "Breathe."
+- "It doesn't belong on you." ✗ — starts with "it", REWRITE → "Drop it. Move."
+- "Because you are ready." ✗ — starts with "because", REWRITE → "Go."
+- "Now you know what to do." ✗ — starts with "now" as filler, REWRITE → "Move. Now."
+Every sentence in Beat 5 must pass this test. No exceptions. If stuck: one-word commands always work.
+
+STRUCTURAL CHECK FOR BEAT 1: Does the word "you" appear anywhere? If yes — rewrite those sentences.
+Beat 1 cannot contain "you." Every sentence must be third-person-about-them or first-person-adjacent:
+- "I know what's happening." ✓
+- "That voice." ✓
+- "Right now, the doubt is loud." ✓
+- "You're sitting there wondering." ✗ — REWRITE → "I know. Sitting there. The doubt coming in."
 
 # Self-Speech Rhetorical Devices
 
