@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
-import { Anthropic } from '@anthropic-ai/sdk';
+import { generateText } from '@/lib/ai/claude';
 
 export async function POST(request: NextRequest) {
   try {
@@ -40,27 +40,8 @@ User's Responses:
 
 Generate ONLY the title, nothing else. Do not include quotes. Make it professional, specific, and focused on performance/achievement. Format: "Q[ID]: Title" where the ID is a shortened questionnaire ID (first 6 chars of the questionnaire ID will be replaced).`;
 
-    const anthropic = new Anthropic({
-      apiKey: process.env.ANTHROPIC_API_KEY,
-    });
-
-    const message = await anthropic.messages.create({
-      model: 'claude-3-5-sonnet-20241022',
-      max_tokens: 100,
-      messages: [
-        {
-          role: 'user',
-          content: prompt,
-        },
-      ],
-    });
-
-    const titleContent = message.content[0];
-    if (titleContent.type !== 'text') {
-      throw new Error('Unexpected response type from Claude');
-    }
-
-    let title = titleContent.text.trim();
+    const response = await generateText(prompt, { maxTokens: 100 });
+    let title = response.content.trim();
 
     // Format the title with questionnaire ID if not already formatted
     if (!title.startsWith('Q')) {

@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
+import { spawn } from 'child_process';
 
 // WORKAROUND: Next.js Turbopack doesn't load .env.local for API routes
 // Manually read and parse the env file
@@ -124,11 +125,139 @@ export function calculateCostCents(
   return Math.round((inputCost + outputCost) * 100 * 100) / 100;
 }
 
+// ─── CLI adapter (USE_CLAUDE_CLI=true) ───────────────────────────────────────
+// Routes through the local `claude -p` CLI instead of the Anthropic API.
+// Uses subscription credits — no API key required. Local dev only.
+
+const USE_CLAUDE_CLI = process.env.USE_CLAUDE_CLI === 'true';
+
+function mapModelToCLIAlias(model: ClaudeModel): string {
+  if (model.includes('opus')) return 'opus';
+  if (model.includes('haiku')) return 'haiku';
+  return 'sonnet';
+}
+
+function flattenMessagesForCLI(messages: ClaudeMessage[]): string {
+  if (messages.length === 1) return messages[0].content;
+  // Multi-turn: embed conversation history in the prompt
+  const lines: string[] = [];
+  for (const msg of messages.slice(0, -1)) {
+    lines.push(`${msg.role === 'user' ? 'Human' : 'Assistant'}: ${msg.content}`);
+  }
+  lines.push(`Human: ${messages[messages.length - 1].content}`);
+  return lines.join('\n\n');
+}
+
+function buildCLIArgs(model: ClaudeModel, systemPrompt?: string): string[] {
+  const args = [
+    '--print',
+    '--model', mapModelToCLIAlias(model),
+    '--output-format', 'text',
+    '--no-session-persistence',
+    '--tools', '',
+    '--permission-mode', 'bypassPermissions',
+  ];
+  if (systemPrompt) {
+    args.push('--system-prompt', systemPrompt);
+  }
+  return args;
+}
+
+async function sendMessageViaCLI(
+  messages: ClaudeMessage[],
+  options: ClaudeRequestOptions = {}
+): Promise<ClaudeResponse> {
+  const { model = DEFAULT_MODEL, systemPrompt } = options;
+  const prompt = flattenMessagesForCLI(messages);
+  const args = buildCLIArgs(model, systemPrompt);
+
+  return new Promise((resolve, reject) => {
+    const proc = spawn('claude', args, {
+      env: { ...process.env, VAULT_HOOK_RUNNING: '1' },
+    });
+
+    proc.stdin.write(prompt);
+    proc.stdin.end();
+
+    let output = '';
+    let errorOutput = '';
+    proc.stdout.on('data', (chunk: Buffer) => { output += chunk.toString(); });
+    proc.stderr.on('data', (chunk: Buffer) => { errorOutput += chunk.toString(); });
+
+    proc.on('close', (code) => {
+      if (code !== 0) {
+        reject(new Error(`claude CLI error (code ${code}): ${errorOutput.trim()}`));
+      } else {
+        resolve({
+          content: output.trim(),
+          model: mapModelToCLIAlias(model),
+          inputTokens: 0,
+          outputTokens: 0,
+          stopReason: 'end_turn',
+          costCents: 0,
+        });
+      }
+    });
+
+    proc.on('error', (err) => {
+      reject(new Error(`Failed to spawn claude CLI: ${err.message}`));
+    });
+  });
+}
+
+function streamMessageViaCLI(
+  messages: ClaudeMessage[],
+  options: ClaudeRequestOptions = {}
+): ReadableStream<Uint8Array> {
+  const { model = ORCHESTRATOR_MODEL, systemPrompt } = options;
+  const prompt = flattenMessagesForCLI(messages);
+  const args = buildCLIArgs(model, systemPrompt);
+  const encoder = new TextEncoder();
+
+  return new ReadableStream<Uint8Array>({
+    start(controller) {
+      const proc = spawn('claude', args, {
+        env: { ...process.env, VAULT_HOOK_RUNNING: '1' },
+      });
+
+      proc.stdin.write(prompt);
+      proc.stdin.end();
+
+      proc.stdout.on('data', (chunk: Buffer) => {
+        const text = chunk.toString();
+        const data = JSON.stringify({ type: 'text', delta: text });
+        controller.enqueue(encoder.encode(`data: ${data}\n\n`));
+      });
+
+      proc.on('close', (code) => {
+        if (code !== 0) {
+          const errData = JSON.stringify({ type: 'error', message: `CLI exited with code ${code}` });
+          controller.enqueue(encoder.encode(`data: ${errData}\n\n`));
+        } else {
+          const doneData = JSON.stringify({ type: 'done', inputTokens: 0, outputTokens: 0, costCents: 0 });
+          controller.enqueue(encoder.encode(`data: ${doneData}\n\n`));
+        }
+        controller.close();
+      });
+
+      proc.on('error', (err) => {
+        const errData = JSON.stringify({ type: 'error', message: `Failed to spawn claude CLI: ${err.message}` });
+        controller.enqueue(encoder.encode(`data: ${errData}\n\n`));
+        controller.close();
+      });
+    },
+  });
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+
 // Main function to send a message to Claude
 export async function sendMessage(
   messages: ClaudeMessage[],
   options: ClaudeRequestOptions = {}
 ): Promise<ClaudeResponse> {
+  if (USE_CLAUDE_CLI) return sendMessageViaCLI(messages, options);
+
   const client = getAnthropicClient();
 
   const {
@@ -243,6 +372,8 @@ export function streamMessage(
   messages: ClaudeMessage[],
   options: ClaudeRequestOptions = {}
 ): ReadableStream<Uint8Array> {
+  if (USE_CLAUDE_CLI) return streamMessageViaCLI(messages, options);
+
   const client = getAnthropicClient();
   const {
     model = ORCHESTRATOR_MODEL,
