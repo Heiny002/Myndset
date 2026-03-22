@@ -76,10 +76,13 @@ STRUCTURAL CHECK FOR BEAT 5: Scan every sentence. Does it start with a VERB (act
 - "Breathe." ✓ — starts with verb
 - "Go." ✓ — starts with verb
 - "Claim it." ✓ — starts with verb
-- "You've got this." ✗ — starts with pronoun, REWRITE
+- "You've got this." ✗ — starts with pronoun, REWRITE → "Go get it."
 - "This is your moment." ✗ — starts with demonstrative, REWRITE → "Take it."
 - "That's the breath." ✗ — starts with demonstrative, REWRITE → "Breathe."
-Every sentence in Beat 5 must pass this test. No exceptions.
+- "It doesn't belong on you." ✗ — starts with "it", REWRITE → "Drop it. Move."
+- "Because you are ready." ✗ — starts with "because", REWRITE → "Go."
+- "Now you know what to do." ✗ — starts with "now" as filler, REWRITE → "Move. Now."
+Every sentence in Beat 5 must pass this test. No exceptions. If stuck: one-word commands always work.
 
 STRUCTURAL CHECK FOR BEAT 1: Does the word "you" appear anywhere? If yes — rewrite those sentences.
 Beat 1 cannot contain "you." Every sentence must be third-person-about-them or first-person-adjacent:
